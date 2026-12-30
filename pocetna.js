@@ -32,12 +32,12 @@
   };
   // fotografija za svaku kategoriju (zamenite kad stignu bolje)
   const FOTO = {
-    plocice: 'slike/onix-zid.webp',
-    sanitarije: 'slike/proizvodi/lavabo-ovalni-beli.jpg',
-    kade: 'slike/proizvodi/kada-samostojeca-ovalna.jpg',
-    namestaj: 'slike/proizvodi/ogledalo-ovalno-led.jpg',
-    baterije: 'slike/zlatna-baterija.webp',
-    dodaci: 'slike/travertin-detalji.webp',
+    plocice: 'onix-zid.webp',
+    sanitarije: 'lavabo-ovalni-beli.jpg',
+    kade: 'kada-samostojeca-ovalna.jpg',
+    namestaj: 'ogledalo-ovalno-led.jpg',
+    baterije: 'zlatna-baterija.webp',
+    dodaci: 'travertin-detalji.webp',
   };
   $('#cats').innerHTML = KATEGORIJE.map(k => `<a class="cat" href="ponuda.html#${k.id}">
       <span class="cat-img">${FOTO[k.id] ? `<img src="${FOTO[k.id]}" alt="" loading="lazy">` : ''}</span>
@@ -127,7 +127,7 @@
     const grid = $('#gal'); if (!grid) return;
     const list = (cfg.slike || []).map(s => typeof s === 'string' ? { src: s, alt: '' } : s);
     if (!list.length) { $('#galerija').hidden = true; return; }
-    const src = s => (/^(https?:|\/|slike\/)/.test(s) ? '' : 'slike/') + s;
+    const src = s => (/^(https?:|\/|slike\/)/.test(s) ? '' : '') + s;
     grid.innerHTML = list.map((s, i) => `<button type="button" data-i="${i}" aria-label="${L('Povećaj sliku', 'Enlarge image')} ${i + 1} ${L('od', 'of')} ${list.length}"><img src="${esc(src(s.src))}" alt="${esc(s.alt || '')}" decoding="async"></button>`).join('');
 
     // telefon: brojač i traka dok se prevlači

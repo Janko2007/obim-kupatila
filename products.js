@@ -14,7 +14,7 @@
      jedinica      "kom", "m²", "set"...                (podrazumevano "kom")
      opis          kratak opis                          (preporučeno)
      karakteristike  npr. { "Dimenzije": "60×60 cm" }   (nije obavezno)
-     slika         ime fajla iz foldera slike/proizvodi (npr. "wc-solja.jpg")
+     slika         ime fajla iz foldera proizvodi (npr. "wc-solja.jpg")
                    Ako je prazno, prikazuje se ilustracija kategorije.
      novo          true = oznaka "Novo"
      naStanju      false = oznaka "Nema na stanju"

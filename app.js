@@ -27,7 +27,7 @@ const APP = (() => {
   const art = p => `<div class="art"><span>${esc(catName(p.kategorija))}</span><small>${L('Fotografija uskoro', 'Photo coming soon')}</small></div>`;
   window.__obimArt = id => art(byId(id));
   const picture = (p, lazy = true) => p.slika
-    ? `<img src="slike/proizvodi/${esc(p.slika)}" alt="${esc(p.naziv)}"${lazy ? ' loading="lazy"' : ''} onerror="this.outerHTML=window.__obimArt('${p.id}')">`
+    ? `<img src="${esc(p.slika)}" alt="${esc(p.naziv)}"${lazy ? ' loading="lazy"' : ''} onerror="this.outerHTML=window.__obimArt('${p.id}')">`
     : art(p);
   const tags = p => {
     const sale = p.staraCena > p.cena, out = p.naStanju === false;
@@ -118,7 +118,7 @@ const APP = (() => {
       </div>
       <p class="foot-addr">${ADDR} · ${BEHIND}${tel ? ` · <a href="tel:${tel}">${esc(cfg.telefon)}</a>` : ''}</p>
       <div class="foot-bot"><span>© ${new Date().getFullYear()} Obim Kupatila</span>${langSwitch('lang lang-foot')}
-        <a class="credit" href="https://www.instagram.com/emjay.rs/" target="_blank" rel="noopener" title="emjay — Instagram" aria-label="${L('Izrada sajta', 'Website by')}: emjay — Instagram"><img src="slike/emjay-logo.png" alt="emjay" width="697" height="161" loading="lazy"><span class="credit-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></svg></span></a></div>
+        <a class="credit" href="https://www.instagram.com/emjay.rs/" target="_blank" rel="noopener" title="emjay — Instagram" aria-label="${L('Izrada sajta', 'Website by')}: emjay — Instagram"><img src="emjay-logo.png" alt="emjay" width="697" height="161" loading="lazy"><span class="credit-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16L16 8M9 8h7v7"/></svg></span></a></div>
     </div>`;
   };
   /* ---------- Obaveštenje ---------- */

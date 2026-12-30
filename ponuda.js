@@ -28,12 +28,12 @@
 
   // mala fotografija uz svaku kategoriju (iste kao na početnoj)
   const FOTO = {
-    plocice: 'slike/onix-zid.webp',
-    sanitarije: 'slike/proizvodi/lavabo-ovalni-beli.jpg',
-    kade: 'slike/proizvodi/kada-samostojeca-ovalna.jpg',
-    namestaj: 'slike/proizvodi/ogledalo-ovalno-led.jpg',
-    baterije: 'slike/zlatna-baterija.webp',
-    dodaci: 'slike/travertin-detalji.webp',
+    plocice: 'onix-zid.webp',
+    sanitarije: 'lavabo-ovalni-beli.jpg',
+    kade: 'kada-samostojeca-ovalna.jpg',
+    namestaj: 'ogledalo-ovalno-led.jpg',
+    baterije: 'zlatna-baterija.webp',
+    dodaci: 'travertin-detalji.webp',
   };  const counts = {}; PROIZVODI.forEach(p => counts[p.kategorija] = (counts[p.kategorija] || 0) + 1);
   chips.innerHTML = [{ id: 'sve', naziv: L('Sve', 'All') }, ...KATEGORIJE.filter(k => counts[k.id])]
     .map(k => `<button type="button" role="tab" data-cat="${k.id}">${k.id === 'sve' ? `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>` : FOTO[k.id] ? `<img src="${FOTO[k.id]}" alt="" loading="lazy">` : ''}${esc(k.naziv)}<i>${k.id === 'sve' ? PROIZVODI.length : counts[k.id]}</i></button>`).join('');
